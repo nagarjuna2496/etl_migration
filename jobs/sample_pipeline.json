@@ -1,0 +1,1 @@
+{"name":"mssql_to_postgres_customers","source":"MSSQL_CONN","target":"POSTGRES_CONN","mode":"incremental","tables":["customers"],"mapping":{"cust_id":"customer_id"}}

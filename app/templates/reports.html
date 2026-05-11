@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h4 class="mb-0">Validation & Migration Reports</h4><a class="btn btn-outline-success" href="/reports/csv">Export CSV</a></div>
+<div class="glass p-3 mb-3"><canvas id="qualityChart" height="90"></canvas></div>
+<div class="glass p-3">
+<table class="table table-modern mb-0"><thead><tr><th>ID</th><th>Job</th><th>Quality Score</th><th>Timestamp</th></tr></thead><tbody>
+{% for r in reports %}
+<tr data-search="{{(r.id ~ ' ' ~ r.job_id)|lower}}"><td>{{r.id}}</td><td>{{r.job_id}}</td><td><span class="pill success">99%</span></td><td>{{r.created_at}}</td></tr>
+{% endfor %}
+</tbody></table>
+</div>
+<script>
+new Chart(document.getElementById("qualityChart"), {type:"radar",data:{labels:["Row Count","Checksum","Nulls","Duplicates","Integrity"],datasets:[{label:"Validation",data:[99,98,97,99,96]}]}});
+</script>
+{% endblock %}

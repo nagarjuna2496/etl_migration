@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>Scheduler Management</h4>
+<div class="glass p-3 mb-3">
+  <div class="row g-2">
+    <div class="col-md-4"><input class="form-control" placeholder="Job name"></div>
+    <div class="col-md-4"><input class="form-control" placeholder="Cron expression"></div>
+    <div class="col-md-4"><select class="form-select"><option>High Priority</option><option>Normal</option><option>Low</option></select></div>
+  </div>
+  <div class="mt-2 d-flex gap-2"><button class="btn btn-primary">Create Schedule</button><button class="btn btn-outline-warning">Retry Policy</button></div>
+</div>
+<div class="glass p-3"><pre class="mb-0">celery -A app.extensions.celery beat --loglevel=info</pre></div>
+{% endblock %}

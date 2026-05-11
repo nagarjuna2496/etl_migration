@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Database Management</h4>
+  <span class="pill running">Connection Health: Live</span>
+</div>
+
+<div class="glass p-3 mb-3">
+  <form method="post" class="row g-2"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="col-md-2"><input name="name" class="form-control" placeholder="Connection Name" required></div>
+    <div class="col-md-2">
+      <select name="db_type" class="form-select" required>
+        <option>mssql</option><option>mysql</option><option>postgresql</option><option>oracle</option><option>db2</option><option>sybase</option><option>informix</option>
+        <option>mongodb</option><option>snowflake</option><option>bigquery</option><option>aws_rds</option><option>azure_sql</option><option>redshift</option>
+      </select>
+    </div>
+    <div class="col-md-2"><input name="host" class="form-control" placeholder="Host / Endpoint" required></div>
+    <div class="col-md-1"><input name="port" class="form-control" placeholder="Port"></div>
+    <div class="col-md-2"><input name="username" class="form-control" placeholder="User" required></div>
+    <div class="col-md-2"><input type="password" name="password" class="form-control" placeholder="Password" required></div>
+    <div class="col-md-1"><input name="database_name" class="form-control" placeholder="DB" required></div>
+    <div class="col-12 d-flex gap-2 mt-2">
+      <button class="btn btn-primary">Save Connection</button>
+      <button type="button" class="btn btn-outline-info">Credential Vault</button>
+      <button type="button" class="btn btn-outline-warning">Schema Compare</button>
+    </div>
+  </form>
+</div>
+
+<div class="glass p-3">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h6 class="mb-0">Configured Sources & Targets</h6>
+    <input id="connectionFilter" class="form-control w-auto" placeholder="Filter">
+  </div>
+  <div class="table-responsive">
+    <table class="table table-modern align-middle mb-0">
+      <thead><tr><th>Name</th><th>Type</th><th>Host</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="connectionsTable">
+      {% for c in items %}
+      <tr data-search="{{(c.name ~ ' ' ~ c.db_type ~ ' ' ~ c.host)|lower}}">
+        <td>{{c.name}}</td><td>{{c.db_type}}</td><td>{{c.host}}</td>
+        <td><span class="pill success">Healthy</span></td>
+        <td>
+          <button class="btn btn-sm btn-outline-success" onclick="testConnectionAjax({{c.id}})">Test</button>
+          <form method="post" action="/connections/delete/{{c.id}}" class="d-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger">Delete</button></form>
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+document.getElementById("connectionFilter")?.addEventListener("input", (e) => {
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll("#connectionsTable tr").forEach((r) => r.style.display = r.dataset.search.includes(q) ? "" : "none");
+});
+</script>
+{% endblock %}

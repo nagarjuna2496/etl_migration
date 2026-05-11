@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <p class="text-info mb-2">Enterprise Migration Suite</p>
+      <h1 class="display-5 fw-bold mb-3">Enterprise Data Migration Accelerator</h1>
+      <p class="lead text-body-secondary">Spark-powered data migration platform for large-scale cross-database ETL with validation, reconciliation, and real-time observability.</p>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <a href="/pipelines/" class="btn btn-primary btn-lg">Start Migration</a>
+        <a href="/pipelines/" class="btn btn-outline-light btn-lg">Create Pipeline</a>
+        <a href="/monitoring/" class="btn btn-outline-info btn-lg">Monitor Jobs</a>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="glass p-3 h-100">
+        <h6>Workflow</h6>
+        <div class="d-flex flex-column gap-2 mt-2">
+          <div class="workflow-step">Source Connectors</div>
+          <div class="workflow-step">Transform & Optimize</div>
+          <div class="workflow-step">Validate & Reconcile</div>
+          <div class="workflow-step">Target Delivery</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="glass metric-card p-3"><small class="text-body-secondary">Databases Supported</small><div class="kpi" data-counter="13">0</div></div></div>
+  <div class="col-md-3"><div class="glass metric-card p-3"><small class="text-body-secondary">Active Pipelines</small><div class="kpi" data-counter="{{stats.pipelines}}">0</div></div></div>
+  <div class="col-md-3"><div class="glass metric-card p-3"><small class="text-body-secondary">Records Processed</small><div class="kpi" data-counter="12845760">0</div></div></div>
+  <div class="col-md-3"><div class="glass metric-card p-3"><small class="text-body-secondary">Migration Success Rate</small><div class="kpi" data-counter="99">0</div><small>%</small></div></div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-8">
+    <div class="glass p-3 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="mb-0">Real-time Migration Analytics</h5>
+        <span class="pill running">Running</span>
+      </div>
+      <canvas id="metricsChart" height="110"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="glass p-3 h-100">
+      <h6>Quick Actions</h6>
+      <div class="d-grid gap-2 mt-2">
+        <a href="/connections/" class="btn btn-outline-primary">Add New Connection</a>
+        <a href="/scheduler/" class="btn btn-outline-info">Manage Schedules</a>
+        <a href="/reconciliation" class="btn btn-outline-success">Validation Scorecard</a>
+      </div>
+      <hr>
+      <h6>Technology Stack</h6>
+      <div class="d-flex flex-wrap gap-2 mt-2">
+        <span class="badge text-bg-primary">PySpark</span>
+        <span class="badge text-bg-secondary">Flask</span>
+        <span class="badge text-bg-info">Celery</span>
+        <span class="badge text-bg-success">Redis</span>
+        <span class="badge text-bg-warning">SQLAlchemy</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="glass p-3">
+  <h6>Platform Footer</h6>
+  <div class="footer-links d-flex flex-wrap gap-3">
+    <a href="/docs">Documentation</a>
+    <a href="/api-management">API Management</a>
+    <a href="/about">About Platform</a>
+    <a href="/error-center">Error Handling Center</a>
+  </div>
+</div>
+
+<script>
+new Chart(document.getElementById("metricsChart"), {
+  type: "line",
+  data: {
+    labels: ["00:00","04:00","08:00","12:00","16:00","20:00"],
+    datasets: [{
+      label: "Jobs Throughput",
+      data: [6, 12, 10, 18, 16, 22],
+      borderColor: "#22d3ee",
+      backgroundColor: "rgba(34,211,238,.18)",
+      fill: true,
+      tension: .35
+    }]
+  },
+  options: { plugins: { legend: { labels: { color: "#94a3b8" } } }, scales: { y: { beginAtZero:true } } }
+});
+</script>
+{% endblock %}

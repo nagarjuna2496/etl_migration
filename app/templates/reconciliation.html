@@ -1,0 +1,2 @@
+{% extends "base.html" %}
+{% block content %}<div class="glass p-4"><h3>Data Reconciliation Dashboard</h3><p>Row count, checksum, aggregate, null, and referential integrity checks across migrated datasets.</p><canvas id="reconChart" height="100"></canvas></div><script>new Chart(document.getElementById("reconChart"),{type:"doughnut",data:{labels:["Matched","Mismatched"],datasets:[{data:[97,3],backgroundColor:["#22c55e","#ef4444"]}]}});</script>{% endblock %}

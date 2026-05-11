@@ -1,0 +1,102 @@
+:root {
+  --bg-1: #0b1022;
+  --bg-2: #111936;
+  --text: #e2e8f0;
+  --muted: #9aa8c7;
+  --glass: rgba(16, 24, 52, 0.55);
+  --border: rgba(255, 255, 255, 0.12);
+  --neon: #6ee7ff;
+}
+
+[data-bs-theme="light"] {
+  --bg-1: #f5f8ff;
+  --bg-2: #edf2ff;
+  --text: #0f172a;
+  --muted: #475569;
+  --glass: rgba(255, 255, 255, 0.72);
+  --border: rgba(15, 23, 42, 0.12);
+  --neon: #0ea5e9;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+}
+.app-title {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  text-align: center;
+  margin: 14px 0 2px 0;
+  font-size: 2.6rem;
+  line-height: 1.1;
+  color: #dbeafe;
+  text-shadow: 0 8px 22px rgba(14, 165, 233, 0.35);
+}
+.aurora {
+  position: fixed; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(99,102,241,.32), transparent 36%),
+    radial-gradient(circle at 80% 15%, rgba(14,165,233,.24), transparent 28%),
+    radial-gradient(circle at 85% 90%, rgba(34,197,94,.18), transparent 32%);
+}
+.layout { position: relative; z-index: 1; min-height: 100vh; }
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 45px rgba(2, 6, 23, 0.24);
+}
+#sidebar { width: 285px; margin: 12px; transition: width .35s ease; }
+#sidebar.collapsed { width: 88px; }
+#sidebar.collapsed .nav-link span, #sidebar.collapsed .text-body-secondary, #sidebar.collapsed .fw-bold { display:none; }
+.logo-orb { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg,#22d3ee,#818cf8); box-shadow: 0 0 18px #22d3ee; }
+.brand-title {
+  font-family: "Sora", "Plus Jakarta Sans", sans-serif;
+  letter-spacing: .02em;
+  font-weight: 700;
+}
+.nav-enterprise .nav-link {
+  color: var(--text); display:flex; gap:.7rem; align-items:center;
+  border-radius: 12px; padding: .62rem .72rem; transition: all .25s ease;
+}
+.nav-enterprise .nav-link:hover { transform: translateX(4px); background: rgba(148,163,184,.15); }
+.topbar { margin: 12px 12px 0 0; }
+.search-bar { max-width: 560px; }
+.search-bar .input-group-text, .search-bar .form-control { background: transparent; color: var(--text); border-color: var(--border); }
+.notify-dot { width: 8px; height: 8px; border-radius: 50%; background:#fb7185; position:absolute; top:4px; right:6px; }
+.page-transition { animation: fadeSlide .55s ease; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(10px);} to {opacity:1; transform:none;} }
+.hero {
+  border-radius: 24px;
+  background: linear-gradient(125deg, rgba(14,165,233,.34), rgba(99,102,241,.28));
+  border: 1px solid var(--border);
+  padding: 2.2rem;
+}
+.metric-card { border-radius: 16px; transition: transform .2s ease, box-shadow .2s ease; }
+.metric-card:hover { transform: translateY(-4px); box-shadow: 0 16px 35px rgba(30,41,59,.22); }
+.kpi { font-size: 1.8rem; font-weight: 800; }
+.table-modern thead th { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
+.table-modern tbody tr { transition: background .2s ease; }
+.table-modern tbody tr:hover { background: rgba(148,163,184,.1); }
+.pill { padding: .24rem .62rem; border-radius: 999px; font-size: .72rem; font-weight: 700; }
+.pill.success { background:#14532d; color:#86efac; }
+.pill.running { background:#1e3a8a; color:#93c5fd; }
+.pill.failed { background:#7f1d1d; color:#fca5a5; }
+.workflow-step { padding:.9rem; border-radius:12px; border:1px dashed var(--border); text-align:center; }
+.drop-zone { min-height: 240px; border: 2px dashed rgba(99,102,241,.65); border-radius: 14px; padding: 14px; }
+.node { display:inline-block; margin: 8px; padding: 10px 14px; border-radius: 10px; cursor: grab; background: rgba(59,130,246,.18); border:1px solid var(--border); }
+.footer-links a { color: var(--muted); text-decoration: none; }
+.footer-links a:hover { color: var(--text); }
+
+@media (max-width: 992px) {
+  .app-title { font-size: 1.75rem; }
+  #sidebar { width: 86px; }
+  #sidebar .nav-link span, #sidebar .text-body-secondary, #sidebar .fw-bold { display:none; }
+  .topbar { margin-right: 12px; }
+}

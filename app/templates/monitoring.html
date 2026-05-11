@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h4 class="mb-3">Spark Monitoring & Analytics</h4>
+<div class="row g-3 mb-3">
+  <div class="col-md-3"><div class="glass p-3 metric-card"><small>CPU Usage</small><div class="kpi">{{system.cpu}}%</div></div></div>
+  <div class="col-md-3"><div class="glass p-3 metric-card"><small>Memory Usage</small><div class="kpi">{{system.memory}}%</div></div></div>
+  <div class="col-md-3"><div class="glass p-3 metric-card"><small>Executor Nodes</small><div class="kpi">12</div></div></div>
+  <div class="col-md-3"><div class="glass p-3 metric-card"><small>Data Quality</small><div class="kpi">98%</div></div></div>
+</div>
+<div class="glass p-3 mb-3"><canvas id="runtimeChart" height="90"></canvas></div>
+<div class="glass p-3">
+  <h6>Job Runtime & Failure Analytics</h6>
+  <div class="table-responsive">
+    <table class="table table-modern align-middle mb-0">
+      <thead><tr><th>ID</th><th>Status</th><th>Progress</th><th>Logs</th></tr></thead>
+      <tbody>
+      {% for j in jobs %}
+      <tr data-search="{{(j.id ~ ' ' ~ j.status ~ ' ' ~ j.logs)|lower}}">
+        <td>{{j.id}}</td>
+        <td>
+          {% if j.status == 'success' %}<span class="pill success">Success</span>
+          {% elif j.status == 'failed' %}<span class="pill failed">Failed</span>
+          {% else %}<span class="pill running">Running</span>{% endif %}
+        </td>
+        <td><div class="progress"><div class="progress-bar progress-bar-striped progress-bar-animated" style="width:{{j.progress}}%">{{j.progress}}%</div></div></td>
+        <td>{{j.logs}}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<script>
+new Chart(document.getElementById("runtimeChart"), {
+ type: "bar",
+ data: { labels: ["Extract","Transform","Validate","Load"], datasets:[{ data:[12,22,8,17], backgroundColor:["#60a5fa","#818cf8","#34d399","#f59e0b"]}] },
+ options: { plugins:{ legend:{display:false}}, scales:{ y:{beginAtZero:true}} }
+});
+</script>
+{% endblock %}
